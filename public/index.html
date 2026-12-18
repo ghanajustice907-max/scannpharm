@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Viewer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+        }
+
+        .viewer {
+            width: 100%;
+            height: 100vh;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .error {
+            display: none;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .error a {
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="viewer" id="viewer">
+        <iframe
+            id="pdfFrame"
+            src="/san.pdf#toolbar=1&navpanes=0&view=Fit"
+            title="PDF Document">
+        </iframe>
+    </div>
+
+    <div class="error" id="error">
+        <h2>Document unavailable</h2>
+        <p>Please check that san.pdf is inside the public folder.</p>
+        <a href="/san.pdf" target="_blank">Open PDF</a>
+    </div>
+
+    <script>
+        const pdfUrl = "/san.pdf";
+
+        fetch(pdfUrl, { method: "HEAD" })
+            .then(function(response) {
+                if (!response.ok) {
+                    document.getElementById("viewer").style.display = "none";
+                    document.getElementById("error").style.display = "flex";
+                }
+            })
+            .catch(function() {
+                document.getElementById("viewer").style.display = "none";
+                document.getElementById("error").style.display = "flex";
+            });
+    </script>
+
+</body>
+</html>
